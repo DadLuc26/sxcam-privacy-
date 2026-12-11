@@ -103,25 +103,27 @@
   <main>
     <section class="doc-card" id="privacidad">
       <h1>Política de Privacidad de SXCam</h1>
-      <p class="meta">Aplicación: SXCam • Última actualización: 27 de noviembre de 2026</p>
+      <p class="meta">Aplicación: SXCam (Android &amp; SXcam PC) • Última actualización: 10 de diciembre de 2026</p>
 
       <p>
-        La presente Política de Privacidad describe cómo <strong>SXCam</strong> trata la información y los permisos
-        del dispositivo cuando utilizas la aplicación en Android.
+        La presente Política de Privacidad describe cómo <strong>SXCam</strong> trata la información, los archivos
+        multimedia capturados y los permisos del dispositivo cuando utilizas la aplicación en Android y su cliente
+        complementario <strong>SXcam PC</strong> para Windows.
       </p>
 
-      <h2>1. Recopilación de Datos y Publicidad (Google AdMob)</h2>
+      <h2>1. Recopilación de Datos, Transmisión Local y Publicidad (Google AdMob)</h2>
       <p>
-        <strong>El flujo de cámara y micrófono es 100% local:</strong> SXCam no graba, no almacena y no envía video, audio ni
-        archivos personales a servidores del desarrollador. Toda transmisión hacia OBS Studio o navegadores se
-        realiza directamente dentro de tu red local o por cable USB.
+        <strong>El flujo de cámara, micrófono, fotos y videos es 100% local:</strong> SXCam no envía ni sube tus
+        fotografías, grabaciones de video, transmisión en vivo ni audio a servidores del desarrollador o a la nube.
+        Toda transmisión hacia <strong>OBS Studio</strong>, navegadores web o <strong>SXcam PC</strong> (para Zoom,
+        Google Meet, Microsoft Teams o Discord) se realiza directamente dentro de tu red local Wi-Fi o por cable USB.
       </p>
       <p>
-        <strong>Publicidad de terceros (Google AdMob):</strong> Para sostener la versión gratuita, SXCam integra el
-        SDK oficial de <strong>Google AdMob</strong> (<code>com.google.android.gms:play-services-ads</code>) para
-        mostrar anuncios mientras la transmisión está detenida o al finalizar una sesión. Al utilizar la aplicación,
-        Google y sus socios publicitarios pueden recopilar y procesar de forma automática ciertos datos técnicos del
-        dispositivo, tales como:
+        <strong>Publicidad de terceros (Google AdMob):</strong> Para sostener la versión gratuita en Android, SXCam
+        integra el SDK oficial de <strong>Google AdMob</strong> (<code>com.google.android.gms:play-services-ads</code>)
+        para mostrar anuncios mientras la transmisión está detenida o al finalizar una sesión. Al utilizar la aplicación
+        móvil, Google y sus socios publicitarios pueden recopilar y procesar de forma automática ciertos datos técnicos
+        del dispositivo, tales como:
       </p>
       <ul>
         <li>Identificador de publicidad de Android (AAID) e identificadores de aplicación.</li>
@@ -134,52 +136,73 @@
         y la página sobre
         <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">cómo utiliza Google la información de aplicaciones que usan sus servicios</a>.
         Puedes limitar o restablecer el identificador de publicidad en cualquier momento desde los ajustes de tu teléfono
-        (<em>Ajustes → Google → Anuncios</em>).
+        (<em>Ajustes → Google → Anuncios</em>). El cliente de escritorio <strong>SXcam PC</strong> no muestra publicidad
+        ni incluye telemetría de seguimiento.
       </p>
 
-      <h2>2. Uso de Permisos del Dispositivo</h2>
+      <h2>2. Fotos, Grabación de Videos y Galería Local</h2>
+      <p>
+        Cuando utilizas los modos de <strong>Foto</strong> o <strong>Video</strong> en SXCam:
+      </p>
       <ul>
         <li>
-          <strong>Cámara (<code>android.permission.CAMERA</code>):</strong> Se utiliza exclusivamente para capturar
-          el flujo de video en tiempo real y enviarlo de forma directa hacia tu computadora (por ejemplo, OBS Studio)
-          dentro de tu red local. El video se procesa de manera efímera en la memoria del dispositivo y nunca se
-          almacena ni se sube a internet.
+          <strong>Almacenamiento local mediante MediaStore (Scoped Storage):</strong> Las fotografías
+          (<code>SXCam_*.jpg</code>) y los videos grabados (<code>SXCam_*.mp4</code>) se guardan exclusivamente en la
+          carpeta <code>DCIM/SXCam</code> de tu dispositivo usando la API oficial <code>MediaStore</code> de Android,
+          sin solicitar acceso amplio al resto de tus álbumes o archivos personales.
         </li>
         <li>
-          <strong>Micrófono (<code>android.permission.RECORD_AUDIO</code> — Opcional):</strong> Viene desactivado
-          por defecto y solo se solicita si activas el botón de micrófono en la app para transmitir audio en vivo
-          hacia la Fuente de navegador de OBS Studio (vía Wi-Fi, anclaje USB o ADB). El audio se procesa en tiempo real
-          en memoria, nunca se graba en disco ni se envía a servidores externos.
+          <strong>Galería exclusiva de SXCam:</strong> El visor integrado dentro de la aplicación consulta únicamente
+          las fotos y videos creados por SXCam dentro de <code>DCIM/SXCam</code> para permitirte previsualizarlos,
+          compartirlos mediante la hoja de compartir de Android o eliminarlos cuando lo decidas. SXCam no lee,
+          indexa ni analiza fotos o videos personales almacenados en otras carpetas.
         </li>
         <li>
-          <strong>Servicio en Primer Plano de Cámara y Micrófono (<code>FOREGROUND_SERVICE_CAMERA</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>):</strong>
-          Permite mantener la transmisión estable y continua mientras la aplicación está en segundo plano o la pantalla
-          se atenúa (el tipo micrófono solo se activa cuando el usuario habilita explícitamente el envío de audio).
-        </li>
-        <li>
-          <strong>Red Local y Wi-Fi (<code>INTERNET</code>, <code>ACCESS_WIFI_STATE</code>):</strong> Necesario para
-          iniciar el servidor local HTTP/WebRTC en el puerto <code>4747</code> y mostrar tu dirección IP local dentro de la interfaz.
-        </li>
-        <li>
-          <strong>Notificaciones (<code>POST_NOTIFICATIONS</code>):</strong> Se utiliza únicamente para mostrar la
-          notificación persistente de estado mientras el servidor de transmisión está activo y permitir detenerlo rápidamente.
-        </li>
-        <li>
-          <strong>Bloqueo de Reposo (<code>WAKE_LOCK</code>):</strong> Evita que el sistema corte la conexión Wi-Fi o
-          suspenda el procesador durante transmisiones prolongadas.
+          <strong>Cero respaldos en la nube del desarrollador:</strong> Las capturas permanecen bajo tu control total en
+          el dispositivo y la aplicación deshabilita las copias de seguridad automáticas de Android
+          (<code>android:allowBackup="false"</code>).
         </li>
       </ul>
 
-      <h2>3. Almacenamiento Local</h2>
-      <p>
-        Las preferencias de configuración (resolución, FPS, lente seleccionada, filtros y PIN opcional de red local)
-        se guardan únicamente de forma local en tu dispositivo mediante <code>SharedPreferences</code>.
-      </p>
+      <h2>3. Uso de Permisos del Dispositivo</h2>
+      <ul>
+        <li>
+          <strong>Cámara (<code>android.permission.CAMERA</code>):</strong> Se utiliza para capturar fotografías,
+          grabar videos en tu dispositivo y transmitir video en tiempo real hacia tu computadora (OBS Studio, navegador
+          o SXcam PC) dentro de tu red local o por USB. Cuando operas en modo de transmisión, el video se procesa de
+          forma efímera en memoria sin enviarse a internet.
+        </li>
+        <li>
+          <strong>Micrófono (<code>android.permission.RECORD_AUDIO</code> — Opcional):</strong> Viene desactivado
+          por defecto y solo se solicita cuando activas explícitamente el audio para grabar video con sonido o para
+          transmitir el micrófono en vivo hacia OBS Studio o SXcam PC. El audio nunca se sube a servidores externos.
+        </li>
+        <li>
+          <strong>Servicio en Primer Plano de Cámara y Micrófono (<code>FOREGROUND_SERVICE_CAMERA</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>):</strong>
+          Permite mantener estable la transmisión o grabación mientras la aplicación está en segundo plano o la pantalla
+          se atenúa (el tipo micrófono solo se activa cuando el usuario habilita explícitamente el envío o grabación de audio).
+        </li>
+        <li>
+          <strong>Red Local y Wi-Fi (<code>INTERNET</code>, <code>ACCESS_WIFI_STATE</code>):</strong> Necesario para
+          iniciar el servidor local HTTP/WebRTC en el puerto <code>4747</code>, mostrar tu dirección IP local en la
+          interfaz y cargar anuncios de AdMob en Android.
+        </li>
+        <li>
+          <strong>Notificaciones (<code>POST_NOTIFICATIONS</code>):</strong> Se utiliza únicamente para mostrar la
+          notificación persistente de estado mientras la transmisión o grabación está activa y permitir detenerla rápidamente.
+        </li>
+        <li>
+          <strong>Bloqueo de Reposo (<code>WAKE_LOCK</code>):</strong> Evita que el sistema corte la conexión Wi-Fi o
+          interrumpa grabaciones o transmisiones prolongadas.
+        </li>
+      </ul>
 
-      <h2>4. Seguridad en Red Local</h2>
+      <h2>4. Almacenamiento de Preferencias y Seguridad en Red Local</h2>
       <p>
-        Toda transmisión se realiza punto a punto dentro de la red local del usuario (Wi-Fi o túnel USB ADB).
-        La aplicación incluye protección opcional mediante clave PIN para restringir el acceso a la transmisión en redes compartidas.
+        Las preferencias de configuración (resolución, FPS, lente seleccionada, zoom, filtros y PIN opcional) se guardan
+        únicamente de forma local en tu dispositivo mediante <code>SharedPreferences</code> (y en
+        <code>%LOCALAPPDATA%\SXcam PC\sxcam_pc_config.json</code> en Windows). Toda transmisión se realiza punto a
+        punto dentro de tu red local o túnel USB ADB, con protección opcional mediante clave PIN.
       </p>
 
       <h2>5. Privacidad de Menores</h2>
@@ -198,35 +221,64 @@
 
     <section class="doc-card" id="terminos">
       <h1>Términos y Condiciones de Uso</h1>
-      <p class="meta">SXCam • Última actualización: 27 de noviembre de 2026</p>
+      <p class="meta">SXCam (Android &amp; SXcam PC) • Última actualización: 10 de diciembre de 2026</p>
 
       <h2>1. Uso de la Aplicación</h2>
       <p>
-        SXCam está diseñada exclusivamente para capturar y transmitir video en vivo —y, de forma opcional, audio del
-        micrófono— desde tu dispositivo Android hacia una computadora o navegador dentro de tu red local Wi-Fi,
-        anclaje USB o túnel USB ADB.
+        SXCam está diseñada para: (a) capturar fotografías y grabar videos localmente en tu dispositivo Android, y
+        (b) transmitir video en vivo —y, de forma opcional, audio del micrófono— hacia una computadora o navegador
+        mediante <strong>OBS Studio</strong> o <strong>SXcam PC</strong> dentro de tu red local Wi-Fi, anclaje USB
+        o túnel USB ADB.
       </p>
 
-      <h2>2. Captura y Transmisión Opcional de Audio</h2>
+      <h2>2. Captura de Fotos, Grabación de Videos y Galería Local</h2>
+      <ul>
+        <li>
+          <strong>Propiedad y control del contenido:</strong> Todas las fotografías (JPEG) y grabaciones de video (MP4)
+          realizadas con SXCam se almacenan en la carpeta <code>DCIM/SXCam</code> de tu teléfono. Tú conservas la
+          titularidad y responsabilidad total sobre los archivos que captures, guardes o compartas con aplicaciones
+          de terceros.
+        </li>
+        <li>
+          <strong>Eliminación de archivos:</strong> La galería integrada te permite eliminar únicamente archivos
+          creados por SXCam. Una vez confirmada la eliminación, la aplicación solicita su borrado permanente en
+          <code>MediaStore</code> (sin posibilidad de recuperación desde servidores de SXCam, ya que no almacenamos
+          copias en la nube).
+        </li>
+        <li>
+          <strong>Integridad de grabación:</strong> Las grabaciones de video dependen del espacio disponible, batería
+          y rendimiento de hardware de tu dispositivo. El desarrollador no garantiza la recuperación de archivos ante
+          apagados repentinos, falta de almacenamiento o interrupciones del sistema operativo.
+        </li>
+      </ul>
+
+      <h2>3. Captura y Transmisión Opcional de Audio</h2>
       <p>
-        La transmisión de audio viene desactivada por defecto y requiere que el usuario habilite explícitamente el
-        micrófono y conceda el permiso <code>RECORD_AUDIO</code>. Cuando está activa, el audio se captura y envía en
-        tiempo real hacia la Fuente de navegador de OBS Studio (WebRTC / MSE local) únicamente dentro de tu red o
-        conexión USB, sin almacenarse en el dispositivo ni enviarse a servidores externos.
+        La captura y transmisión de audio viene desactivada por defecto y requiere que habilites explícitamente el
+        micrófono y concedas el permiso <code>RECORD_AUDIO</code>. Cuando está activa, el audio se procesa únicamente
+        para la grabación local en MP4 o para enviarlo en tiempo real hacia OBS Studio o SXcam PC dentro de tu red
+        local o USB, sin enviarse a servidores externos.
       </p>
 
-      <h2>3. Responsabilidad del Usuario</h2>
+      <h2>4. Responsabilidad del Usuario y Consentimiento</h2>
       <p>
-        El usuario es responsable de asegurarse de que el dispositivo móvil y el equipo receptor se encuentren conectados
-        a una red local segura y confiable, así como de contar con el consentimiento correspondiente al transmitir
-        imagen o audio. El desarrollador no se hace responsable por interceptaciones derivadas del uso en redes Wi-Fi
-        públicas o sin contraseña.
+        El usuario es responsable de contar con el consentimiento y las autorizaciones legales necesarias antes de
+        fotografiar, grabar video, capturar audio o transmitir en vivo a terceras personas o espacios privados.
+        Asimismo, es responsable de utilizar redes Wi-Fi seguras y confiables; el desarrollador no se hace responsable
+        por accesos no autorizados derivados del uso en redes públicas o sin contraseña.
       </p>
 
-      <h2>4. Propiedad Intelectual y Disponibilidad</h2>
+      <h2>5. Software Complementario (SXcam PC) y Terceros</h2>
+      <p>
+        El uso de herramientas de terceros compatibles (como OBS Studio, el filtro de cámara virtual UnityCapture/SXcam,
+        VB-Cable, Zoom, Google Meet, Microsoft Teams o Discord) está sujeto a los términos y licencias propios de cada
+        proveedor.
+      </p>
+
+      <h2>6. Propiedad Intelectual y Disponibilidad</h2>
       <p>
         La aplicación se proporciona "tal cual", sin garantías implícitas de compatibilidad con todo hardware o software
-        de terceros, aunque se optimiza continuamente para dispositivos Android modernos y OBS Studio.
+        de terceros, aunque se optimiza continuamente para dispositivos Android modernos, OBS Studio y Windows.
       </p>
     </section>
   </main>
