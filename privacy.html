@@ -103,7 +103,7 @@
   <main>
     <section class="doc-card" id="privacidad">
       <h1>Política de Privacidad de SXCam</h1>
-      <p class="meta">Aplicación: SXCam (Android &amp; SXcam PC) • Última actualización: 14 de diciembre de 2026</p>
+      <p class="meta">Aplicación: SXCam v1.11.2 (Android &amp; SXcam PC) • Última actualización: 21 de diciembre de 2026</p>
 
       <p>
         La presente Política de Privacidad describe cómo <strong>SXCam</strong> trata la información, los archivos
@@ -158,6 +158,13 @@
           indexa ni analiza fotos o videos personales almacenados en otras carpetas.
         </li>
         <li>
+          <strong>Selector de imagen para Fondo Virtual IA (Android Photo Picker):</strong> Cuando eliges una imagen
+          personalizada como fondo virtual, SXCam utiliza el selector oficial del sistema
+          (<code>PickVisualMedia</code>) para leer únicamente la imagen que seleccionaste, sin solicitar permisos
+          amplios de acceso a tu galería. La imagen se decodifica y utiliza en memoria local para componer el fondo,
+          no se sube a servidores externos y puedes restablecerla en cualquier momento con el botón <em>Reiniciar</em>.
+        </li>
+        <li>
           <strong>Cero respaldos en la nube del desarrollador:</strong> Las capturas permanecen bajo tu control total en
           el dispositivo y la aplicación deshabilita las copias de seguridad automáticas de Android
           (<code>android:allowBackup="false"</code>).
@@ -197,23 +204,35 @@
         </li>
       </ul>
 
-      <h2>4. Procesamiento Facial y Máscaras AR Locales (Google ML Kit)</h2>
+      <h2>4. Procesamiento IA Local: Máscaras AR y Fondo Virtual (Google ML Kit)</h2>
       <p>
-        Las máscaras, filtros faciales y modelos 3D en <strong>Modo Foto</strong> utilizan
-        <strong>Google ML Kit</strong> (detección de rostro y malla facial de 468 puntos) para estimar la posición y
-        expresión del rostro en tiempo real:
+        Las máscaras AR, filtros faciales y el reemplazo de <strong>Fondo Virtual IA</strong> utilizan modelos locales
+        de <strong>Google ML Kit</strong> ejecutados íntegramente en el dispositivo:
       </p>
       <ul>
         <li>
+          <strong>Detección de rostro y malla facial de 468 puntos (<code>face-detection</code> y <code>face-mesh-detection</code>):</strong>
+          Utilizados para posicionar máscaras AR y modelos 3D en <strong>Modo Foto</strong>, así como las máscaras de
+          pintura facial (Tribal, Sakura, Sugar Skull y Tatuaje Cyber) en <strong>Foto</strong> y <strong>Video</strong>.
+        </li>
+        <li>
+          <strong>Segmentación de persona en tiempo real (<code>segmentation-selfie</code>):</strong>
+          Utilizada para separar tu silueta del fondo en el filtro <strong>Fondo Virtual IA</strong> en los modos
+          <strong>Foto</strong>, <strong>Video</strong> y <strong>Stream</strong> (vista previa, H.264/OBS y WebRTC),
+          sin necesidad de pantalla verde física.
+        </li>
+        <li>
           <strong>100% en el dispositivo (memoria RAM):</strong> Todo el análisis ocurre de forma efímera en la memoria
-          del teléfono mientras la vista previa está activa.
+          del teléfono mientras la vista previa, transmisión, grabación o captura está activa.
         </li>
         <li>
           <strong>Sin datos biométricos ni identificación:</strong> SXCam no crea identificadores biométricos, no
-          reconoce identidades ni almacena plantillas o geometría facial en disco o en la nube.
+          reconoce identidades ni almacena plantillas, máscaras de segmentación ni geometría facial en disco o en la
+          nube.
         </li>
         <li>
-          <strong>Sin envío a servidores:</strong> Ningún dato o coordenada facial sale del dispositivo.
+          <strong>Sin envío a servidores:</strong> Ningún dato, silueta ni coordenada facial sale del dispositivo hacia
+          servidores del desarrollador ni de terceros.
         </li>
       </ul>
 
@@ -248,14 +267,15 @@
 
     <section class="doc-card" id="terminos">
       <h1>Términos y Condiciones de Uso</h1>
-      <p class="meta">SXCam (Android &amp; SXcam PC) • Última actualización: 14 de diciembre de 2026</p>
+      <p class="meta">SXCam v1.11.2 (Android &amp; SXcam PC) • Última actualización: 21 de diciembre de 2026</p>
 
       <h2>1. Uso de la Aplicación</h2>
       <p>
-        SXCam está diseñada para: (a) capturar fotografías y grabar videos localmente en tu dispositivo Android, y
-        (b) transmitir video en vivo —y, de forma opcional, audio del micrófono— hacia una computadora o navegador
-        mediante <strong>OBS Studio</strong> o <strong>SXcam PC</strong> dentro de tu red local Wi-Fi, anclaje USB
-        o túnel USB ADB.
+        SXCam está diseñada para: (a) capturar fotografías y grabar videos localmente en tu dispositivo Android con
+        efectos opcionales procesados en el dispositivo (filtros, <strong>Fondo Virtual IA</strong> y máscaras AR/malla
+        facial), y (b) transmitir video en vivo —con opción de <strong>Fondo Virtual IA</strong> y audio del
+        micrófono— hacia una computadora o navegador mediante <strong>OBS Studio</strong> o <strong>SXcam PC</strong>
+        dentro de tu red local Wi-Fi, anclaje USB o túnel USB ADB.
       </p>
 
       <h2>2. Captura de Fotos, Grabación de Videos y Galería Local</h2>
@@ -271,6 +291,12 @@
           creados por SXCam. Una vez confirmada la eliminación, la aplicación solicita su borrado permanente en
           <code>MediaStore</code> (sin posibilidad de recuperación desde servidores de SXCam, ya que no almacenamos
           copias en la nube).
+        </li>
+        <li>
+          <strong>Imágenes de fondo virtual:</strong> Al seleccionar una imagen desde tu dispositivo para el
+          <strong>Fondo Virtual IA</strong>, garantizas contar con los derechos o permisos necesarios para utilizarla
+          en tus fotos, grabaciones o transmisiones. La imagen se procesa localmente en el dispositivo y puedes
+          restablecerla al fondo predeterminado en cualquier momento.
         </li>
         <li>
           <strong>Integridad de grabación:</strong> Las grabaciones de video dependen del espacio disponible, batería
